@@ -9,6 +9,11 @@ const PORTA = 3000;
 app.use(express.json());
 app.use(express.static("public"));
 
+// Rota da página inicial para o deploy na Vercel.
+app.get("/", (_req, res) => {
+    res.redirect("/index.html");
+});
+
 const produtos = db.collection("produtos");
 
 // Formato de um produto.
